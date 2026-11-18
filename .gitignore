@@ -1,0 +1,24 @@
+# Vivado-generated project files
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+Round_Robin.srcs/utils_1/
+
+# Generated logs, checkpoints, and simulation data
+*.jou
+*.log
+*.str
+*.dcp
+*.wdb
+*.bit
+
+# Local Vivado exports
+/clock_utilization_report.txt
+/tb_rr_arbiter_behav.wcfg
+/Synthesized Schematic.png
+/Timing Summary.png
+
