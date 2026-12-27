@@ -11,7 +11,7 @@ The design splits arbitration into a pointer register, priority logic, and grant
 - Four request inputs and a one-hot-or-zero grant output
 - Circular priority search with wraparound from client 3 to client 0
 - Active-high asynchronous reset for the priority pointer
-- Verilog testbench for individual, simultaneous, and idle request patterns
+- Self-checking Verilog testbench with directed and random request patterns
 
 ## 🛠️ Tools & Technologies
 
@@ -68,7 +68,7 @@ For example, with pointer `2` and `req = 4'b1001`, client 3 wins because it appe
 | `1010` and `0101` | Grants alternate between the two active clients in each pattern. |
 | `0000` | Grant returns to zero and the pointer holds. |
 
-The supplied testbench applies stimulus and ends with `$finish`. Verification uses waveform inspection.
+The testbench is self-checking: it compares `grant` with a reference model for the directed patterns above, 500 random request patterns and a reset during operation. It prints `TEST PASSED` or lists each failure. Use **Run All**, because the test is longer than Vivado's default 1000 ns.
 
 ## 📈 Results
 
